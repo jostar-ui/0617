@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design tokens — Vercel style reference (DESIGN.md)
+   Near-monochrome engineering workspace. Light theme only.
+   ============================================================ */
+@theme {
+  /* Colors */
+  --color-graphite: #171717; /* primary text, filled buttons, primary borders */
+  --color-marble-white: #fafafa; /* page canvas */
+  --color-pearl: #ffffff; /* card / inset surfaces */
+  --color-hairline: #ebebeb; /* structural borders */
+  --color-felt-gray: #4d4d4d; /* secondary text */
+  --color-smoke: #666666; /* metadata, timestamps */
+  --color-ash: #a8a8a8; /* placeholders, disabled */
+  --color-fog: #7d7d7d; /* helper copy */
+  --color-ice-tint: #f0fbff; /* the one cool tint */
+  --color-carbon: #000000; /* vector artwork only */
+
+  /* Prism accents — decorative use only (gradient / illustration) */
+  --color-prism-blue: #52aeff;
+  --color-prism-red: #e5484d;
+  --color-prism-teal: #45dec5;
+  --color-vercel-blue: #0070f3;
+
+  /* Typography — Geist from next/font */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+
+  /* Type scale */
+  --text-caption: 12px;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: -0.02em;
+  --text-body: 14px;
+  --text-body--line-height: 1.56;
+  --text-body--letter-spacing: -0.02em;
+  --text-heading-sm: 20px;
+  --text-heading-sm--line-height: 1.33;
+  --text-heading-sm--letter-spacing: -0.03em;
+  --text-heading: 24px;
+  --text-heading--line-height: 1.25;
+  --text-heading--letter-spacing: -0.04em;
+  --text-heading-lg: 32px;
+  --text-heading-lg--line-height: 1.2;
+  --text-heading-lg--letter-spacing: -0.05em;
+  --text-display: 48px;
+  --text-display--line-height: 1.17;
+  --text-display--letter-spacing: -0.06em;
+
+  /* Radius — 6px is the workhorse (rounded-md) */
+  --radius-md: 6px;
+
+  /* Surfaces */
+  --color-surface-canvas: #fafafa;
+  --color-surface-card: #ffffff;
+  --color-surface-wash: #f0fbff;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+html {
+  background: var(--color-marble-white);
+}
+
+body {
+  background: var(--color-marble-white);
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.56;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::placeholder {
+  color: var(--color-ash);
+}
+
+::selection {
+  background: var(--color-graphite);
+  color: var(--color-pearl);
+}
+
+/* ============================================================
+   Engineer grid overlay — faint blueprint texture (hero only)
+   1px lines in ~4% graphite, 40px module
+   ============================================================ */
+.engineer-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ============================================================
+   Prismatic conic gradient — the only chromatic moment.
+   Soft radial wash behind the triangle prism logo.
+   ============================================================ */
+.prism-gradient {
+  background: conic-gradient(
+    from 180deg at 50% 70%,
+    transparent 0deg,
+    #eec32d 60deg,
+    #ec4b4b 120deg,
+    #709ab9 200deg,
+    #4dffbf 280deg,
+    transparent 360deg
+  );
+  filter: blur(28px);
+  opacity: 0.55;
+}
