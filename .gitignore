@@ -40,9 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# sqlite database (local data)
-/data
-*.db
+# sqlite journals (transient — the .db file itself IS tracked)
 *.db-shm
 *.db-wal
 
